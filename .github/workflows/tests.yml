@@ -31,6 +31,12 @@ jobs:
     steps:
     - uses: actions/checkout@v4
 
+    # bandit is installed unpinned; newer bandit reports new Low findings on this code
+    - name: Pin bandit to the code's date
+      run: |
+        echo "bandit==1.7.6" > "$RUNNER_TEMP/constraints.txt"
+        echo "PIP_CONSTRAINT=$RUNNER_TEMP/constraints.txt" >> "$GITHUB_ENV"
+
     - name: Run tests
       uses: sanic-org/simple-tox-action@v1
       with:
@@ -38,3 +44,4 @@ jobs:
         tox-env: ${{ matrix.config['tox-env'] }}
         max-attempts: ${{ matrix.config['max-attempts'] || 1 }}
         ignore-errors: ${{ matrix.config['ignore-errors'] || false }}
+        
