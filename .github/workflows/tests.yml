@@ -8,6 +8,7 @@ jobs:
       matrix.config['tox-env'] }}
     runs-on: ${{ matrix.config.platform || 'ubuntu-latest' }}
     strategy:
+      fail-fast: true
       matrix:
         config:
           # 3.11
