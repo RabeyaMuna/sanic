@@ -31,10 +31,17 @@ jobs:
     steps:
     - uses: actions/checkout@v4
 
-    # bandit is installed unpinned; newer bandit reports new Low findings on this code
-    - name: Pin bandit to the code's date
+    # Tools are installed unpinned; pin them to versions from the code's date (Dec 2023)
+    # so newer bandit/mypy/html5tagger releases don't report new findings on unchanged code
+    - name: Pin dependencies to the code's date
       run: |
-        echo "bandit==1.7.6" > "$RUNNER_TEMP/constraints.txt"
+        cat > "$RUNNER_TEMP/constraints.txt" <<'EOF'
+        bandit==1.7.6
+        mypy==1.7.1
+        html5tagger==1.3.0
+        tracerite==1.1.1
+        setuptools==69.0.2
+        EOF
         echo "PIP_CONSTRAINT=$RUNNER_TEMP/constraints.txt" >> "$GITHUB_ENV"
 
     - name: Run tests
@@ -44,4 +51,4 @@ jobs:
         tox-env: ${{ matrix.config['tox-env'] }}
         max-attempts: ${{ matrix.config['max-attempts'] || 1 }}
         ignore-errors: ${{ matrix.config['ignore-errors'] || false }}
-        
+      
